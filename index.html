@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Expense Tracker</h1>
+
+    <section class="summary" aria-label="Summary">
+      <div><small>Income</small><strong id="income">₹0</strong></div>
+      <div><small>Expenses</small><strong id="expense">₹0</strong></div>
+      <div><small>Balance</small><strong id="balance">₹0</strong></div>
+    </section>
+
+    <form id="form">
+      <label class="f-desc">Description
+        <input id="desc" placeholder="e.g. Groceries" required>
+      </label>
+      <label>Amount (₹)
+        <input id="amount" type="number" min="1" step="0.01" placeholder="0.00" required>
+      </label>
+      <label>Type
+        <select id="type"><option value="expense">Expense</option><option value="income">Income</option></select>
+      </label>
+      <label>Category
+        <select id="category">
+          <option>Food</option><option>Transport</option><option>Shopping</option>
+          <option>Bills</option><option>Salary</option><option>Other</option>
+        </select>
+      </label>
+      <label>Date
+        <input id="date" type="date" required>
+      </label>
+      <button type="submit">Add</button>
+    </form>
+
+    <div class="filters">
+      <label>Month
+        <select id="filter-month"><option value="all">All months</option></select>
+      </label>
+      <label>Category
+        <select id="filter-category"><option value="all">All categories</option></select>
+      </label>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Transactions</h2>
+        <ul id="list"></ul>
+      </section>
+      <section class="card">
+        <h2>Spending by category</h2>
+        <div class="chart-box">
+          <canvas id="chart"></canvas>
+          <p id="chart-empty" class="empty" hidden>No expenses to show yet.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
